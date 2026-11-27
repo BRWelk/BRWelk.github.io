@@ -39,7 +39,7 @@ function transform(input){
     const [supplier='',code='',rawCost='',currency='']=cells, sku=code.toUpperCase();
     const cost=rawCost.replace(/^\$\s*/,'');
     const unitCost=/^\d{1,7}(?:\.\d{1,2})?$/.test(cost)&&Number(cost)>0?Number(cost).toFixed(2):'';
-    const key=supplier.toLowerCase()+'\u001f'+sku;
+    const key=supplier.replace(/\s+/g,' ').toLowerCase()+'\u001f'+sku;
     if(supplier&&sku)seen.set(key,(seen.get(key)||0)+1);
     const issues=[];
     if(cells.length!==4)issues.push('Expected four fields.');
