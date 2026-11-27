@@ -15,6 +15,11 @@
   <link rel="stylesheet" href="../styles.css" />
   <style>
     .etl-panel { background:var(--surface); border:1px solid var(--line); padding:clamp(1rem,4vw,2rem); }
+    .etl-workflow { margin:0 0 1.25rem; padding:0; }
+    .etl-workflow-scroll { overflow:auto; border:1px solid var(--line); border-radius:16px; background:var(--canvas); }
+    .etl-workflow img { display:block; width:100%; height:auto; min-width:650px; }
+    .etl-workflow img[hidden] { display:none; }
+    .etl-workflow figcaption { padding:.65rem 0; color:var(--muted); font-size:.9rem; }
     .etl-panel label { display:block; font-weight:700; margin-bottom:.5rem; }
     .etl-panel textarea { width:100%; max-width:100%; display:block; min-height:12rem; box-sizing:border-box; padding:.75rem; border:1px solid var(--line); background:var(--canvas); color:var(--ink); font: .85rem/1.5 monospace; resize:vertical; }
     .etl-panel .project-links { justify-content:flex-start; flex-wrap:wrap; gap:.65rem; margin:.85rem 0; }
@@ -44,6 +49,13 @@
     <section class="case-section"><div><p class="eyebrow">The problem</p><h2>Suppliers format files differently.</h2></div><div class="case-section-copy"><p>One supplier writes <strong>bx-104</strong>, another uses uppercase, and prices may include dollar signs or placeholders. Copying the whole file into a business system can introduce duplicate items and missing prices.</p><p><strong>ETL</strong> means <strong>extract</strong> the source data, <strong>transform</strong> it into consistent fields, and <strong>load</strong> it into a destination. This demo uses a review file as its handoff. In an actual integration, the destination’s field mapping and import rules would be verified separately.</p></div></section>
     <section class="case-gallery" id="data-demo" aria-labelledby="etl-title">
       <div class="gallery-heading"><p class="eyebrow">Try it</p><h2 id="etl-title">Check the sample supplier file.</h2><p>Run the sample, then fix an exception and run it again. Everything stays in this browser; no supplier data is uploaded or posted. Use fictional data only.</p></div>
+      <figure class="etl-workflow" id="workflow-snapshot">
+        <div class="etl-workflow-scroll" role="region" aria-label="Scrollable supplier workflow graphic" tabindex="0">
+          <img id="etl-visual" alt="" width="1160" height="574" hidden />
+        </div>
+        <figcaption>The graphic updates when you check the rows. Swipe or scroll sideways on a small screen.</figcaption>
+        <button type="button" class="button button-secondary" id="etl-download-visual" disabled>Download workflow visual</button>
+      </figure>
       <div class="etl-panel">
         <label for="etl-input">Supplier CSV</label>
         <textarea id="etl-input" rows="8" maxlength="20000" spellcheck="false"></textarea>
@@ -54,7 +66,7 @@
         </div>
         <p id="etl-status" role="status" aria-live="polite">Loading the example…</p>
         <div class="etl-results" role="region" aria-label="Scrollable results" tabindex="0">
-          <table><caption>Import preview</caption><thead><tr><th scope="col">Row</th><th scope="col">Supplier</th><th scope="col">Item</th><th scope="col">Cost</th><th scope="col">Result</th></tr></thead><tbody id="etl-result"></tbody></table>
+          <table><caption>Import preview</caption><thead><tr><th scope="col">Data row</th><th scope="col">Supplier</th><th scope="col">Item</th><th scope="col">Cost</th><th scope="col">Result</th></tr></thead><tbody id="etl-result"></tbody></table>
         </div>
         <noscript><p>Enable JavaScript to try the demo. The sample produces three rows ready for review and three exceptions.</p></noscript>
       </div>
