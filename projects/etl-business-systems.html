@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Brian Welk’s ETL and business systems integration demo: clean a supplier CSV, check exceptions, and export a reviewed import file." />
+  <title>ETL &amp; Business Systems Integration | Brian Welk</title>
+  <meta property="og:title" content="ETL &amp; Business Systems Integration | Brian Welk" />
+  <meta property="og:description" content="See how to turn a messy supplier file into a clean import preview." />
+  <meta property="og:url" content="https://builtbybrianwelk.com/projects/etl-business-systems.html" />
+  <link rel="canonical" href="https://builtbybrianwelk.com/projects/etl-business-systems.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .etl-panel { background:var(--surface); border:1px solid var(--line); padding:clamp(1rem,4vw,2rem); }
+    .etl-panel label { display:block; font-weight:700; margin-bottom:.5rem; }
+    .etl-panel textarea { width:100%; max-width:100%; display:block; min-height:12rem; box-sizing:border-box; padding:.75rem; border:1px solid var(--line); background:var(--canvas); color:var(--ink); font: .85rem/1.5 monospace; resize:vertical; }
+    .etl-panel .project-links { justify-content:flex-start; flex-wrap:wrap; gap:.65rem; margin:.85rem 0; }
+    .etl-panel button { cursor:pointer; font-family:inherit; }
+    .etl-panel button:disabled { cursor:not-allowed; opacity:.65; }
+    .etl-results { max-width:100%; overflow:auto; border:1px solid var(--line); }
+    .etl-results table { border-collapse:collapse; width:100%; text-align:left; }
+    .etl-results th,.etl-results td { padding:.65rem; vertical-align:top; border-bottom:1px solid var(--line); hyphens:none; overflow-wrap:break-word; }
+    .etl-results caption { text-align:left; padding:.65rem; font-weight:700; }
+    @media(max-width:560px){.etl-results table { min-width:33rem; }}
+  </style>
+  <script src="etl-business-systems.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header case-header">
+    <a class="nameplate" href="../index.html" aria-label="Return to Brian Welk’s portfolio"><span class="nameplate-mark" aria-hidden="true">BW</span><span>Brian Welk</span></a>
+    <nav aria-label="Case study navigation"><a href="../index.html#work">← Portfolio</a><a href="#data-demo">Try the demo</a></nav>
+  </header>
+  <main class="case-main" id="main">
+    <section class="case-hero">
+      <div><p class="eyebrow">Data preparation &amp; integration</p><h1>ETL &amp; Business Systems Integration</h1>
+        <p class="case-hero-summary">Turn a supplier spreadsheet into a clean, reviewable import file. The demo standardizes item codes and prices, then separates exceptions before they can reach a business system.</p>
+      </div>
+      <dl class="case-facts"><div><dt>Stage</dt><dd>Working browser demo</dd></div><div><dt>Input</dt><dd>Fictional supplier CSV</dd></div><div><dt>Output</dt><dd>CSV for human review; no connection to an ERP or accounting system</dd></div></dl>
+    </section>
+    <section class="case-section"><div><p class="eyebrow">The problem</p><h2>Suppliers format files differently.</h2></div><div class="case-section-copy"><p>One supplier writes <strong>bx-104</strong>, another uses uppercase, and prices may include dollar signs or placeholders. Copying the whole file into a business system can introduce duplicate items and missing prices.</p><p><strong>ETL</strong> means <strong>extract</strong> the source data, <strong>transform</strong> it into consistent fields, and <strong>load</strong> it into a destination. This demo uses a review file as its handoff. In an actual integration, the destination’s field mapping and import rules would be verified separately.</p></div></section>
+    <section class="case-gallery" id="data-demo" aria-labelledby="etl-title">
+      <div class="gallery-heading"><p class="eyebrow">Try it</p><h2 id="etl-title">Check the sample supplier file.</h2><p>Run the sample, then fix an exception and run it again. Everything stays in this browser; no supplier data is uploaded or posted. Use fictional data only.</p></div>
+      <div class="etl-panel">
+        <label for="etl-input">Supplier CSV</label>
+        <textarea id="etl-input" rows="8" maxlength="20000" spellcheck="false"></textarea>
+        <div class="project-links">
+          <button type="button" class="button button-primary" id="etl-check">Check the rows</button>
+          <button type="button" class="button button-secondary" id="etl-reset">Reset sample</button>
+          <button type="button" class="button button-secondary" id="etl-download" disabled>Download review CSV</button>
+        </div>
+        <p id="etl-status" role="status" aria-live="polite">Loading the example…</p>
+        <div class="etl-results" role="region" aria-label="Scrollable results" tabindex="0">
+          <table><caption>Import preview</caption><thead><tr><th scope="col">Row</th><th scope="col">Supplier</th><th scope="col">Item</th><th scope="col">Cost</th><th scope="col">Result</th></tr></thead><tbody id="etl-result"></tbody></table>
+        </div>
+        <noscript><p>Enable JavaScript to try the demo. The sample produces three rows ready for review and three exceptions.</p></noscript>
+      </div>
+    </section>
+    <section class="case-section"><div><p class="eyebrow">Review rules</p><h2>Leave exceptions out of the export.</h2></div><div class="case-section-copy"><p>The sample trims whitespace, normalizes item codes, and converts prices like <strong>$8.5</strong> to <strong>8.50</strong>. It holds both rows when a supplier and item code repeat, and holds prices such as <strong>TBD</strong>. Across six sample rows, three are ready for review and three are held. The download contains only the three ready rows.</p><p>Staff still check the proposed changes and approve the import. For NetSuite or another ERP, the next step would be to map fields and test a small batch in a sandbox before allowing any production writes.</p></div></section>
+    <section class="case-next"><p class="eyebrow">Related work</p><h2>Match invoices before exporting.</h2><div class="project-links case-next-links"><a class="button button-primary" href="ocr-document-normalizer.html">See OCR Automation</a><a class="button button-secondary" href="../index.html#work">Back to selected work</a></div></section>
+  </main>
+  <footer><p>Brian Welk · Business Systems, Automation &amp; AI</p></footer>
+</body>
+</html>

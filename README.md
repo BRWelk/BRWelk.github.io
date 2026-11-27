@@ -13,6 +13,7 @@ and exploration of AI and agentic applications.
 - Northstar Control Tower, the evolution of the replenishment prototype into
   connected operations and an AI assistant; partner connections use test adapters
 - OCR Automation, document review and traceable ERP preparation
+- ETL & Business Systems Integration, a browser demo for reviewing supplier CSVs before import
 
 The production domain is [builtbybrianwelk.com](https://builtbybrianwelk.com/).
 GitHub Pages hosts the site from `BRWelk/BRWelk.github.io`; Wix holds the domain
